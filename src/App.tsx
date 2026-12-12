@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { BookOpen, GraduationCap, Star, Volume2, VolumeX } from 'lucide-react';
+import { BookOpen, Info, Star, Volume2, VolumeX } from 'lucide-react';
 import { CurriculumView } from './components/CurriculumView';
 import { GameView } from './components/GameView';
 import { HomeView } from './components/HomeView';
@@ -151,7 +151,7 @@ export default function App() {
             onClick={() => navigateTo('HOME')}
             className="font-display text-lg font-semibold tracking-tight text-[#2B1B24] whitespace-nowrap shrink-0 cursor-pointer"
           >
-            Almas Matte
+            Almas Mattebus
           </button>
 
           <button
@@ -177,7 +177,7 @@ export default function App() {
             onClick={() => navigateTo('HOME')}
             className="font-display text-lg font-semibold tracking-tight text-[#2B1B24] whitespace-nowrap shrink-0 cursor-pointer"
           >
-            Almas Matte
+            Almas Mattebus
           </button>
 
           <nav aria-label="Huvudmeny" className="flex items-center gap-7 text-sm font-medium">
@@ -212,7 +212,7 @@ export default function App() {
                   : 'text-[#6F4E5F] hover:text-[#2B1B24]'
               }`}
             >
-              Läroplan
+              Om
             </button>
           </nav>
 
@@ -270,7 +270,7 @@ export default function App() {
 
       <footer className="hidden md:block w-full border-t border-[#F2DCE4] mt-auto">
         <div className="max-w-5xl mx-auto px-8 py-6 flex items-center justify-between gap-2 text-xs text-[#8C6476]">
-          <span>Almas Matte · Matematik för årskurs 1 enligt Lgr22</span>
+          <span>Almas Mattebus · Matematik för årskurs 1 enligt Lgr22</span>
           <span>Framsteg sparas lokalt på din enhet</span>
         </div>
       </footer>
@@ -312,8 +312,8 @@ export default function App() {
               view === 'CURRICULUM' ? 'text-[#C23B6B]' : 'text-[#7A5B6B]'
             }`}
           >
-            <GraduationCap className="w-5 h-5" />
-            <span className="text-[11px] font-medium tracking-tight">Läroplan</span>
+            <Info className="w-5 h-5" />
+            <span className="text-[11px] font-medium tracking-tight">Om</span>
           </button>
         </div>
       </nav>

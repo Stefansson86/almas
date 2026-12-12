@@ -2,8 +2,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   Check,
-  Eye,
-  EyeOff,
   Lightbulb,
   Star,
   Volume2,
@@ -57,8 +55,7 @@ export function GameView({
   const [wrongChoices, setWrongChoices] = useState<number[]>([]);
   const [solved, setSolved] = useState(false);
   const [firstTryCount, setFirstTryCount] = useState(0);
-  const [showVisualAid, setShowVisualAid] = useState(difficulty === 'niva1');
-  const [showHintText, setShowHintText] = useState(false);
+  const [showClue, setShowClue] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [imageError, setImageError] = useState(false);
 
@@ -89,11 +86,10 @@ export function GameView({
       setCurrentIndex((prev) => prev + 1);
       setWrongChoices([]);
       setSolved(false);
-      setShowHintText(false);
+      setShowClue(false);
       setFeedback(null);
-      setShowVisualAid(difficulty === 'niva1');
     },
-    [difficulty, isLastQuestion, onComplete, soundEnabled],
+    [isLastQuestion, onComplete, soundEnabled],
   );
 
   const handleChoice = useCallback(
@@ -115,8 +111,7 @@ export function GameView({
         if (!wrongChoices.includes(choice)) {
           setWrongChoices((prev) => [...prev, choice]);
         }
-        setShowVisualAid(true);
-        setFeedback('Nästan! Kika på bildstödet och försök igen.');
+        setFeedback('Nästan! Försök igen eller tryck på Visa ledtråd.');
         playTryAgainSound(soundEnabled);
       }
     },
@@ -241,44 +236,31 @@ export function GameView({
             </h1>
           </div>
 
-          {/* Bildstöd & tips */}
+          {/* Enkel ledtrådsknapp (av som standard) */}
           <div className="flex flex-col items-center gap-3 w-full">
-            <div className="flex items-center justify-center gap-2.5">
-              <button
-                type="button"
-                onClick={() => {
-                  playSoftTapSound(soundEnabled);
-                  setShowVisualAid((prev) => !prev);
-                }}
-                className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-medium text-[#6F4E5F] bg-[#FDF7F9] hover:bg-[#F9EBF0] border border-[#F0D6E0] rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                {showVisualAid ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                <span>{showVisualAid ? 'Göm bildstöd' : 'Bildstöd'}</span>
-              </button>
+            <button
+              type="button"
+              onClick={() => {
+                playSoftTapSound(soundEnabled);
+                setShowClue((prev) => !prev);
+              }}
+              aria-expanded={showClue}
+              className={`min-h-[44px] inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium rounded-xl border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                showClue
+                  ? 'text-[#C23B6B] bg-[#FCEBF2] border-[#E7B7CA]'
+                  : 'text-[#6F4E5F] bg-[#FDF7F9] hover:bg-[#F9EBF0] border-[#F0D6E0]'
+              }`}
+            >
+              <Lightbulb className="w-4 h-4" />
+              <span>{showClue ? 'Göm ledtråd' : 'Visa ledtråd'}</span>
+            </button>
 
-              <button
-                type="button"
-                onClick={() => {
-                  playSoftTapSound(soundEnabled);
-                  setShowHintText((prev) => !prev);
-                  setShowVisualAid(true);
-                }}
-                className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-medium text-[#6F4E5F] bg-[#FDF7F9] hover:bg-[#F9EBF0] border border-[#F0D6E0] rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <Lightbulb className="w-4 h-4" />
-                <span>{showHintText ? 'Göm tips' : 'Tips'}</span>
-              </button>
-            </div>
-
-            {showHintText && (
-              <p className="text-xs sm:text-sm text-[#5E4150] bg-[#FDF7F9] border border-[#F2DCE4] rounded-2xl px-3.5 py-2.5 text-center max-w-md leading-relaxed">
-                {question.hintText}
-              </p>
-            )}
-
-            {showVisualAid && (
-              <div className="flex justify-center w-full">
+            {showClue && (
+              <div className="flex flex-col items-center gap-3 w-full pt-1">
                 <VisualScaffold aid={question.visualAid} />
+                <p className="text-xs sm:text-sm text-[#5E4150] bg-[#FDF7F9] border border-[#F2DCE4] rounded-2xl px-3.5 py-2.5 text-center max-w-md leading-relaxed">
+                  {question.hintText}
+                </p>
               </div>
             )}
           </div>

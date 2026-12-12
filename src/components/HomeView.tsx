@@ -58,7 +58,7 @@ export function HomeView({
               </h1>
               <p className="hidden sm:block text-base text-[#5E4150] leading-relaxed max-w-xl">
                 Träna tiokompisar, plus, minus, dubbelt, hälften och mönster i lugn takt med
-                tydligt bildstöd.
+                hjälpsamma ledtrådar när det behövs.
               </p>
             </div>
           </div>

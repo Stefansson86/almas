@@ -43,7 +43,7 @@ export function StableView({
         </button>
       </section>
 
-      <section className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
         {UNICORNS.map((unicorn) => {
           const isUnlocked = totalStars >= unicorn.starsRequired;
           const isActive = unicorn.id === activeUnicornId;

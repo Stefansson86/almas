@@ -27,10 +27,10 @@ export function CurriculumView({
           Svenska läroplanen · Lgr22 Matematik årskurs 1
         </p>
         <h1 className="font-display text-2xl sm:text-4xl font-semibold tracking-tight text-[#2B1B24] text-balance">
-          Pedagogiskt upplägg för årskurs 1
+          Om Almas Mattebus
         </h1>
         <p className="text-sm sm:text-base text-[#5E4150] leading-relaxed max-w-2xl">
-          Övningarna i Almas Matte är byggda utifrån det centrala innehållet i Lgr22 för årskurs
+          Övningarna i Almas Mattebus är byggda utifrån det centrala innehållet i Lgr22 för årskurs
           1–3, med fokus på sjuåringens första skolår: taluppfattning 0–20, tiokompisar, dubbelt
           och hälften, samt enkla mönster och likhetstecknets betydelse.
         </p>
@@ -61,12 +61,11 @@ export function CurriculumView({
       <section className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
         <div className="bg-white rounded-3xl border border-[#F2DCE4] p-5 sm:p-6 space-y-2">
           <h2 className="font-display text-base sm:text-lg font-semibold text-[#2B1B24]">
-            Tioram som bildstöd
+            Ledtråd med tioram
           </h2>
           <p className="text-sm text-[#5E4150] leading-relaxed">
-            På Nivå 1 (0–10) visas tioramen direkt som konkret stöd så att Alma ser talens struktur
-            utan att behöva fingerräkna ett steg i taget. På Nivå 2 (0–20) tränas även
-            tiotalsövergångar och bildstödet finns alltid ett klick bort.
+            Ledtråden är avstängd från start så att Alma får pröva själv först. När hon vill ha
+            stöd visar ett tryck både tioram och en kort förklaring.
           </p>
         </div>
 
@@ -75,8 +74,8 @@ export function CurriculumView({
             Lugnt tempo utan tidspress
           </h2>
           <p className="text-sm text-[#5E4150] leading-relaxed">
-            Spelet saknar nedräkning och straffpoäng. Om ett svar blir fel visas bildstödet direkt
-            och Alma får lugnt pröva igen tills hon hittar rätt.
+            Spelet saknar nedräkning och straffpoäng. Om ett svar blir fel får Alma lugnt pröva
+            igen och kan själv öppna ledtråden när hon vill.
           </p>
         </div>
       </section>
